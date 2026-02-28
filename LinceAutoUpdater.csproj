@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>LinceAutoUpdater</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>Lince</Authors>
+    <Description>BepInEx Patcher - 在插件加载前检测 Workshop 新版本并直接替换</Description>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>E:\steam\steamapps\common\StudentAge\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>E:\steam\steamapps\common\StudentAge\BepInEx\core\Mono.Cecil.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="if not exist &quot;E:\steam\steamapps\common\StudentAge\BepInEx\patchers&quot; mkdir &quot;E:\steam\steamapps\common\StudentAge\BepInEx\patchers&quot;&#xD;&#xA;copy &quot;$(TargetPath)&quot; &quot;E:\steam\steamapps\common\StudentAge\BepInEx\patchers\&quot; /Y" />
+  </Target>
+
+</Project>
